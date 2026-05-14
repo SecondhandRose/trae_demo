@@ -1,0 +1,66 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure.
+# If you don't have one yet, you can create them by pressing F1 and typing:
+# "Tasks: Configure Task" or "launch.json"
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Test
+test/
+integration_test/
+
+# Assets
+assets/
+!assets/.gitkeep
+
+# Build files
+*.apk
+*.aab
+*.appbundle
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Notes
+*.md
+!.md/
