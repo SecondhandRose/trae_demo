@@ -5,9 +5,14 @@
 
 set -e
 
+# GitHub仓库地址
+GITHUB_REPO="https://github.com/yourusername/xuntingbao.git"
+
 echo "=========================================="
 echo "  熏听宝 - 环境快速安装"
 echo "=========================================="
+echo ""
+echo "GitHub仓库: $GITHUB_REPO"
 echo ""
 
 # 检查是否为root用户
@@ -87,20 +92,30 @@ flutter --version
 echo "✓ Flutter安装成功"
 echo ""
 
-# 进入项目目录
-PROJECT_DIR="/workspace/xuntingbao"
+# 获取项目代码
+echo ""
+echo "7. 获取项目代码..."
+PROJECT_DIR="$HOME/xuntingbao"
+
+# 克隆或更新项目
 if [ -d "$PROJECT_DIR" ]; then
-    echo "7. 进入项目目录：$PROJECT_DIR"
+    echo "项目目录已存在，正在更新..."
     cd "$PROJECT_DIR"
-    
-    echo ""
-    echo "8. 安装项目依赖..."
-    flutter pub get
-    echo "✓ 依赖已安装"
+    git pull
 else
-    echo "⚠️ 项目目录不存在：$PROJECT_DIR"
-    echo "请先确保项目已正确放置"
+    echo "正在从GitHub克隆项目..."
+    git clone "$GITHUB_REPO" "$PROJECT_DIR"
+    cd "$PROJECT_DIR"
 fi
+
+echo "✓ 项目已获取"
+
+# 进入项目目录并安装依赖
+echo ""
+echo "8. 安装项目依赖..."
+cd "$PROJECT_DIR"
+flutter pub get
+echo "✓ 依赖已安装"
 
 echo ""
 echo ""

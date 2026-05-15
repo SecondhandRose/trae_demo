@@ -62,5 +62,5 @@ assets/
 .env.*.local
 
 # Notes
-*.md
-!.md/
+# *.md  - 保留文档
+# Docs are important for the project!

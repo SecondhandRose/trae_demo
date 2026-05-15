@@ -6,9 +6,14 @@
 
 set -e
 
+# GitHub仓库地址
+GITHUB_REPO="https://github.com/yourusername/xuntingbao.git"
+
 echo "=========================================="
 echo "  熏听宝 - macOS环境安装"
 echo "=========================================="
+echo ""
+echo "GitHub仓库: $GITHUB_REPO"
 echo ""
 
 # 检查macOS版本
@@ -109,29 +114,30 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
     open "https://developer.android.com/studio"
 fi
 
-# 进入项目目录并安装依赖
+# 获取项目代码
 echo ""
-echo "6. 设置项目..."
+echo "6. 获取项目代码..."
 PROJECT_DIR="$HOME/Documents/xuntingbao"
 
-# 如果工作目录有项目，复制到用户目录
-if [ -d "/workspace/xuntingbao" ]; then
-    echo "检测到项目文件，正在复制..."
-    cp -R /workspace/xuntingbao "$HOME/Documents/"
+# 克隆或更新项目
+if [ -d "$PROJECT_DIR" ]; then
+    echo "项目目录已存在，正在更新..."
+    cd "$PROJECT_DIR"
+    git pull
+else
+    echo "正在从GitHub克隆项目..."
+    git clone "$GITHUB_REPO" "$PROJECT_DIR"
+    cd "$PROJECT_DIR"
 fi
 
-if [ -d "$PROJECT_DIR" ]; then
-    cd "$PROJECT_DIR"
-    echo "进入项目目录：$PROJECT_DIR"
-    
-    echo ""
-    echo "7. 安装项目依赖..."
-    flutter pub get
-    echo "✓ 依赖已安装"
-else
-    echo "⚠️  未找到项目目录"
-    echo "请确保项目文件已正确放置"
-fi
+echo "✓ 项目已获取"
+
+# 安装项目依赖
+echo ""
+echo "7. 安装项目依赖..."
+cd "$PROJECT_DIR"
+flutter pub get
+echo "✓ 依赖已安装"
 
 echo ""
 echo "=========================================="
